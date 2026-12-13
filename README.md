@@ -9,6 +9,4 @@ Copy-Item .env.example .env
 docker compose up --build -d
 ```
 
-Open http://localhost:8080.
-
-See the complete project README and source files in this repository.
+Open http://localhost:8080. See the project source and setup guide in this repository.
