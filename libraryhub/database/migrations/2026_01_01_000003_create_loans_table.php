@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{Schema::create('loans',function(Blueprint $t){$t->id();$t->foreignId('user_id')->constrained()->cascadeOnDelete();$t->foreignId('book_id')->constrained()->restrictOnDelete();$t->date('issued_at');$t->date('due_at');$t->date('returned_at')->nullable();$t->decimal('fine_amount',8,2)->default(0);$t->string('status')->default('borrowed');$t->timestamps();$t->index(['user_id','returned_at']);});}public function down():void{Schema::dropIfExists('loans');}};
